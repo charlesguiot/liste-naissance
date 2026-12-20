@@ -106,6 +106,16 @@ td small{color:var(--soft);display:block}
       </div>
     </div>
   </div>
+  <div class="panel">
+    <h2>Ajouter depuis n'importe quel site</h2>
+    <p>Beaucoup de boutiques bloquent la lecture automatique. Avec ce bouton, c'est votre navigateur qui lit la fiche produit, donc ça marche partout.</p>
+    <ol>
+      <li>Affichez la barre de favoris (Chrome : Cmd+Maj+B, Safari : Cmd+Maj+B).</li>
+      <li>Glissez ce bouton dans la barre : <a class="btn small" id="bm" href="#">Ajouter à ma liste</a></li>
+      <li>Sur la page d'un produit, cliquez sur ce favori : l'admin s'ouvre avec le formulaire déjà rempli.</li>
+    </ol>
+    <p class="note">Sur ordinateur uniquement. Sur téléphone, utilisez le champ « Lien du produit » ci-dessus.</p>
+  </div>
   <div class="panel"><h2>Articles de la liste</h2><div class="items" id="items"></div></div>
 </div></section>
 
@@ -140,7 +150,12 @@ td small{color:var(--soft);display:block}
 const $ = (i) => document.getElementById(i), C = window.LISTE_CONFIG;
 let pw = "", items = [], gifts = [], editing = null;
 try { pw = sessionStorage.getItem("ln_admin") || ""; } catch {}
-const toCents = (v) => Math.round(parseFloat(String(v).replace(/\s/g, "").replace(",", ".")) * 100);
+function toCents(v) {
+  let s = String(v ?? "").replace(/[^\d.,]/g, "");
+  if (s.includes(",") && s.includes(".")) s = s.lastIndexOf(",") > s.lastIndexOf(".") ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, "");
+  else s = s.replace(",", ".");
+  return Math.round(parseFloat(s) * 100);
+}
 const fmtDate = (d) => new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const ST = { declare: "Déclaré", recu: "Reçu", non_recu: "Non reçu" };
 function say(el, text, ok) { $(el).textContent = text; $(el).className = "msg " + (ok ? "ok" : "err"); }
@@ -163,7 +178,7 @@ document.querySelector("nav").addEventListener("click", (e) => {
   for (const t of ["dons", "articles", "reglages"]) $("t-" + t).hidden = t !== b.dataset.tab;
 });
 
-async function loadAll() { await Promise.all([loadGifts(), loadItems(), loadSettings()]); }
+async function loadAll() { applyPending(); await Promise.all([loadGifts(), loadItems(), loadSettings()]); }
 
 // ---------- Dons ----------
 async function loadGifts() { gifts = await api("admin_gifts", { p_pw: pw }); renderGifts(); }
@@ -254,7 +269,7 @@ $("importBtn").addEventListener("click", async () => {
     preview();
     const miss = [!r.title && "nom", !r.image_url && "image", !r.price_cents && "prix"].filter(Boolean);
     say("importMsg", miss.length ? `Import partiel : complétez ${miss.join(", ")} à la main.` : "Importé. Vérifiez puis enregistrez.", !miss.length);
-  } catch { say("importMsg", "Ce site bloque la lecture automatique. Remplissez les champs à la main (clic droit sur la photo du produit › Copier l'adresse de l'image)."); }
+  } catch { say("importMsg", "Ce site bloque la lecture automatique. Utilisez le favori « Ajouter à ma liste » plus bas, ou remplissez les champs à la main."); }
   finally { b.disabled = false; }
 });
 
@@ -267,6 +282,28 @@ $("saveItem").addEventListener("click", async () => {
     image_url: safeUrl(img) || null, url: safeUrl(url) || null, price_cents: price, partial: $("f-partial").checked, hidden: $("f-hidden").checked } });
   fill(null); say("itemMsg", "Article enregistré.", true); loadItems();
 });
+
+// ---------- Favori « Ajouter à ma liste » ----------
+const ADMIN = location.href.split("#")[0].split("?")[0];
+const BM = `(()=>{const q=s=>document.querySelector(s),m=n=>(q('meta[property="'+n+'"]')||q('meta[name="'+n+'"]')||q('meta[itemprop="'+n+'"]'))?.content,P=n=>{if(!n||typeof n!='object')return;if(Array.isArray(n)){for(const x of n){const r=P(x);if(r)return r}return}const t=[].concat(n['@type']);if(t.includes('Product')||t.includes('ProductGroup'))return n;return P(n['@graph'])||P(n.mainEntity)};let p;document.querySelectorAll('script[type="application/ld+json"]').forEach(s=>{try{p=p||P(JSON.parse(s.textContent))}catch(e){}});const o=p&&[].concat(p.offers||(p.hasVariant&&p.hasVariant[0]&&p.hasVariant[0].offers)||[])[0],i=p&&[].concat(p.image||[])[0];const d={t:p&&p.name||m('og:title')||document.title,b:p&&(p.brand&&p.brand.name||p.brand)||m('og:site_name')||location.hostname,d:(p&&p.description||m('og:description')||m('description')||'').slice(0,400),i:i&&(i.url||i)||m('og:image'),p:o&&(o.price||o.lowPrice)||m('product:price:amount')||m('og:price:amount')||q('[itemprop=price]')?.getAttribute('content')||'',u:location.href};window.open('${ADMIN}#ajout='+encodeURIComponent(JSON.stringify(d)))})()`;
+$("bm").href = "javascript:" + encodeURIComponent(BM);
+$("bm").addEventListener("click", (e) => { e.preventDefault(); say("importMsg", "Glissez ce bouton dans la barre de favoris, ne cliquez pas dessus ici."); });
+
+let pending = null;
+try { const h = location.hash.match(/^#ajout=(.*)$/); if (h) { pending = JSON.parse(decodeURIComponent(h[1])); history.replaceState(null, "", ADMIN); } } catch {}
+function applyPending() {
+  if (!pending) return;
+  const d = pending; pending = null;
+  document.querySelector('nav [data-tab="articles"]').click();
+  fill(null);
+  const img = String(d.i || ""), abs = (u) => { try { return new URL(u, d.u).href; } catch { return ""; } };
+  $("f-url").value = d.u || ""; $("f-title").value = d.t || ""; $("f-brand").value = d.b || "";
+  $("f-desc").value = d.d || ""; $("f-img").value = img ? abs(img) : "";
+  const c = toCents(d.p); if (c > 0) { $("f-price").value = (c / 100).toString().replace(".", ","); $("f-partial").checked = c >= 15000; }
+  preview();
+  const miss = [!d.t && "nom", !img && "image", !(c > 0) && "prix"].filter(Boolean);
+  say("importMsg", miss.length ? `Fiche récupérée, complétez : ${miss.join(", ")}.` : "Fiche récupérée depuis la boutique. Vérifiez puis enregistrez.", !miss.length);
+}
 
 // ---------- Réglages ----------
 const S = { holder: "s-holder", iban: "s-iban", bic: "s-bic", wero_phone: "s-wero", wero_name: "s-weroname", thanks_text: "s-thanks" };

@@ -121,17 +121,18 @@ end $$;
 
 -- ---------- Public ----------
 
--- Liste des articles visibles avec le montant déjà financé
-create or replace function public.list_items()
-returns table (id uuid, title text, brand text, description text, image_url text, url text,
-               price_cents integer, partial boolean, funded_cents integer)
-language sql stable security definer set search_path = public as $$
-  select i.id, i.title, i.brand, i.description, i.image_url, i.url, i.price_cents, i.partial,
-         coalesce((select sum(l.amount_cents) from gift_lines l join gifts g on g.id = l.gift_id
-                   where l.item_id = i.id and g.status <> 'non_recu'), 0)::integer
-  from items i where not i.hidden
-  order by i.position, i.created_at;
-$$;
+-- Liste des articles visibles avec le montant déjà financé (code invités requis)
+create or replace function public.list_items(p_code text)
+returns json language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if not _check_guest(p_code) then return json_build_object('error', 'code_invalide'); end if;
+  return coalesce((select json_agg(x) from (
+    select i.id, i.title, i.brand, i.description, i.image_url, i.url, i.price_cents, i.partial,
+           coalesce((select sum(l.amount_cents) from gift_lines l join gifts g on g.id = l.gift_id
+                     where l.item_id = i.id and g.status <> 'non_recu'), 0)::integer as funded_cents
+    from items i where not i.hidden
+    order by i.position, i.created_at) x), '[]'::json);
+end $$;
 
 -- Coordonnées de paiement, seulement avec le bon code
 create or replace function public.reveal_payment(p_code text)
@@ -266,9 +267,25 @@ begin
   end if;
 end $$;
 
+-- Signe de vie : chaque ouverture du site (et une tâche GitHub planifiée) écrit ici,
+-- pour que Supabase ne mette pas la base en pause après 7 jours sans activité.
+create table if not exists public.heartbeat (
+  day date primary key default current_date,
+  hits integer not null default 0
+);
+alter table public.heartbeat enable row level security;
+revoke all on public.heartbeat from anon, authenticated;
+
+create or replace function public.ping()
+returns void language sql security definer set search_path = public as $$
+  insert into heartbeat(day, hits) values (current_date, 1)
+  on conflict (day) do update set hits = heartbeat.hits + 1;
+  delete from heartbeat where day < current_date - 90;
+$$;
+
 -- Droits : seules les fonctions publiques sont appelables
 revoke execute on all functions in schema public from public, anon, authenticated;
-grant execute on function public.list_items(), public.reveal_payment(text),
+grant execute on function public.ping(), public.list_items(text), public.reveal_payment(text),
   public.declare_gift(text,text,text,text,json), public.admin_login(text), public.admin_items(text),
   public.admin_save_item(text,json), public.admin_delete_item(text,uuid), public.admin_reorder(text,uuid[]),
   public.admin_gifts(text), public.admin_set_status(text,uuid,text), public.admin_delete_gift(text,uuid),

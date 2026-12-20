@@ -92,6 +92,7 @@ ol.steps{padding-left:20px;margin:10px 0 0}
 .thanks p{font-size:18px;color:var(--soft)}
 footer{color:var(--soft);font-size:14px;padding:40px 0;text-align:center}
 .view[hidden]{display:none}
+.gate{max-width:560px;margin:48px auto 72px;text-align:center}.gate h2{font-size:clamp(28px,4vw,40px)}.gate p{color:var(--soft)}.gate .row{justify-content:center}
 @media(prefers-reduced-motion:no-preference){.sway{transform-origin:200px 0;animation:sw 6s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}}
 </style>
 </head>
@@ -119,7 +120,16 @@ footer{color:var(--soft);font-size:14px;padding:40px 0;text-align:center}
 </header>
 
 <main>
-  <section id="v-list" class="view">
+  <section id="v-gate" class="view">
+    <div class="wrap gate">
+      <h2>Bienvenue</h2>
+      <p>Pour voir la liste, entrez le code indiqué sur le faire-part.</p>
+      <div class="row"><input id="gcode" autocomplete="off" autocapitalize="none" aria-label="Code du faire-part" placeholder="Code du faire-part" style="flex:1 1 200px"><button class="btn" id="genter">Entrer</button></div>
+      <p class="err" id="gerr" role="alert"></p>
+    </div>
+  </section>
+
+  <section id="v-list" class="view" hidden>
     <div class="wrap">
       <div class="intro">
         <h2>Notre liste</h2>
@@ -153,11 +163,6 @@ footer{color:var(--soft);font-size:14px;padding:40px 0;text-align:center}
           <label class="choice"><input type="radio" name="method" id="m-wero" value="wero" checked>Wero<small>Instantané, avec un numéro de téléphone</small></label>
           <label class="choice"><input type="radio" name="method" id="m-vir" value="virement">Virement<small>Avec notre IBAN</small></label>
         </div>
-        <div id="lock">
-          <label for="code">Code d'accès (indiqué sur le faire-part)</label>
-          <div class="row"><input id="code" autocomplete="off" style="flex:1 1 160px"><button class="btn" id="unlock">Afficher</button></div>
-          <p class="note">Ce code protège nos coordonnées bancaires.</p>
-        </div>
         <div id="coords" hidden></div>
         <p class="err" id="err" role="alert"></p>
         <button class="btn" id="confirm" hidden style="width:100%">C'est fait, j'ai envoyé le paiement</button>
@@ -180,7 +185,7 @@ footer{color:var(--soft);font-size:14px;padding:40px 0;text-align:center}
 <script>
 {
 const C = window.LISTE_CONFIG, $ = (i) => document.getElementById(i);
-let items = [], pay = null;
+let items = null, pay = null;
 let cart = load("cart", {});   // { itemId|"free": cents }
 function load(k, d) { try { return JSON.parse(localStorage.getItem("ln_" + k)) ?? d; } catch { return d; } }
 function save() { try { localStorage.setItem("ln_cart", JSON.stringify(cart)); } catch {} }
@@ -278,7 +283,7 @@ function line(label, value, copy = true) {
 function renderCoords() {
   const box = $("coords");
   if (!pay) { box.hidden = true; $("confirm").hidden = true; return; }
-  $("lock").hidden = true; box.hidden = false;
+  box.hidden = false;
   const amt = (total() / 100).toFixed(2).replace(".", ",");
   if (method() === "wero") {
     box.innerHTML = `<div class="coord"><dl class="kv">${line("Numéro Wero", pay.wero_phone || "Non renseigné")}${pay.wero_name ? line("Au nom de", pay.wero_name, false) : ""}${line("Montant", amt + " €")}${line("Message", reference())}</dl>
@@ -297,19 +302,13 @@ $("coords").addEventListener("click", async (e) => {
 document.querySelectorAll("input[name=method]").forEach((r) => r.addEventListener("change", renderCoords));
 $("name").addEventListener("input", renderCoords);
 
-async function unlock(code, silent) {
-  $("err").textContent = "";
-  try {
-    const r = await api("reveal_payment", { p_code: code });
-    if (r.error) { if (!silent) $("err").textContent = "Ce code ne fonctionne pas. Vérifiez le faire-part."; return; }
-    pay = r; try { sessionStorage.setItem("ln_code", code); } catch {}
-    renderCoords();
-  } catch (e) {
-    if (!silent) $("err").textContent = /trop_de/.test(e.message) ? "Trop d'essais, réessayez dans quelques minutes." : "Connexion impossible, réessayez.";
-  }
+let code = "";
+try { code = localStorage.getItem("ln_code") || ""; } catch {}
+async function loadPay() {
+  if (pay) return renderCoords();
+  try { const r = await api("reveal_payment", { p_code: code }); if (!r.error) { pay = r; renderCoords(); } }
+  catch { $("err").textContent = "Connexion impossible, réessayez."; }
 }
-$("unlock").addEventListener("click", () => unlock($("code").value));
-$("code").addEventListener("keydown", (e) => { if (e.key === "Enter") unlock($("code").value); });
 
 $("confirm").addEventListener("click", async () => {
   const name = $("name").value.trim();
@@ -317,13 +316,13 @@ $("confirm").addEventListener("click", async () => {
   const btn = $("confirm"); btn.disabled = true; $("err").textContent = "";
   try {
     const lines = Object.entries(cart).map(([k, v]) => ({ item_id: k === "free" ? null : k, amount_cents: v }));
-    const r = await api("declare_gift", { p_code: sessionStorage.getItem("ln_code") || $("code").value, p_name: name, p_message: $("msg").value, p_method: method(), p_lines: lines });
+    const r = await api("declare_gift", { p_code: code, p_name: name, p_message: $("msg").value, p_method: method(), p_lines: lines });
     if (r.error) throw new Error(r.error);
     cart = {}; save(); $("msg").value = "";
     $("tName").textContent = name;
     if (r.thanks_text) $("tText").textContent = r.thanks_text;
     location.hash = "#merci";
-    loadItems();
+    loadItems().catch(() => {});
   } catch (e) {
     $("err").textContent = "L'enregistrement n'a pas fonctionné. Réessayez dans un instant.";
   } finally { btn.disabled = false; }
@@ -332,20 +331,33 @@ $("confirm").addEventListener("click", async () => {
 // ---------- Navigation ----------
 function route() {
   const h = location.hash.slice(1);
-  let v = h === "paiement" && total() ? "pay" : h === "merci" ? "thanks" : "list";
-  for (const s of ["list", "pay", "thanks"]) $("v-" + s).hidden = s !== v;
-  if (v === "pay") renderPay();
-  if (v !== "list") window.scrollTo(0, document.querySelector("header").offsetHeight - 10);
+  let v = !items ? "gate" : h === "paiement" && total() ? "pay" : h === "merci" ? "thanks" : "list";
+  for (const s of ["gate", "list", "pay", "thanks"]) $("v-" + s).hidden = s !== v;
+  if (v === "pay") { renderPay(); loadPay(); }
+  if (v === "pay" || v === "thanks") window.scrollTo(0, document.querySelector("header").offsetHeight - 10);
 }
 addEventListener("hashchange", route);
 
-async function loadItems() {
-  try { items = await api("list_items"); render(); }
-  catch { $("grid").innerHTML = `<p class="err">La liste n'a pas pu se charger. Rechargez la page dans un instant.</p>`; }
+async function loadItems(c = code) {
+  const r = await api("list_items", { p_code: c });
+  if (r && r.error) return false;
+  code = c; try { localStorage.setItem("ln_code", c); } catch {}
+  items = r; render(); route();
+  return true;
 }
-loadItems().then(route);
-route();
-try { const c = sessionStorage.getItem("ln_code"); if (c) { $("code").value = c; unlock(c, true); } } catch {}
+async function enter() {
+  const c = $("gcode").value.trim(); if (!c) return $("gcode").focus();
+  $("gerr").textContent = ""; $("genter").disabled = true;
+  try { if (!(await loadItems(c))) $("gerr").textContent = "Ce code ne fonctionne pas. Vérifiez le faire-part."; }
+  catch (e) { $("gerr").textContent = /trop_de/.test(e.message) ? "Trop d'essais, réessayez dans quelques minutes." : "Connexion impossible, réessayez."; }
+  finally { $("genter").disabled = false; }
+}
+$("genter").addEventListener("click", enter);
+$("gcode").addEventListener("keydown", (e) => { if (e.key === "Enter") enter(); });
+
+items = null; route();
+api("ping").catch(() => {});
+if (code) loadItems().then((ok) => { if (!ok) { code = ""; try { localStorage.removeItem("ln_code"); } catch {} } }).catch(() => {});
 }
 </script>
 </body>
