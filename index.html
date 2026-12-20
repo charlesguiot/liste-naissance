@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liste de naissance · Charles & Salomé</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --sky:light-dark(#d6e8f4,#10283b);--bg:light-dark(#ffffff,#0b1c2a);--card:light-dark(#ffffff,#132c40);
+  --ink:light-dark(#12324a,#e8f1f8);--soft:light-dark(#4d6a80,#a9c0d2);--line:light-dark(#d9e4ec,#24435c);
+  --acc:#ff7a45;--acc-ink:#ffffff;--ok:light-dark(#2f7d5b,#7fd1a8);--warn:light-dark(#b3412a,#ff9c84)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.08;margin:0}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* Hero */
+.hero{background:var(--sky);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(62vh,560px);padding-block:40px}
+.hero h1{font-size:clamp(36px,6vw,58px)}
+.hero p{font-size:18px;color:var(--soft);max-width:34ch;margin:16px 0 24px}
+.hero .when{display:inline-flex;gap:10px;align-items:baseline;background:var(--bg);border-radius:999px;padding:10px 18px;font-weight:600}
+.hero .when b{font-family:Fraunces,serif;font-size:22px;color:var(--acc)}
+.hero svg{width:100%;height:auto;max-height:460px}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:28px}.hero svg{max-height:240px;order:-1}}
+/* Liste */
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin:48px 0 20px}
+.intro h2{font-size:clamp(28px,4vw,40px)}
+.intro p{margin:0;color:var(--soft);max-width:52ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.item .ph{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;overflow:hidden}
+.item .ph img{width:100%;height:100%;object-fit:contain;padding:12px}
+.item .ph .none{font-family:Fraunces,serif;font-size:56px;color:var(--line)}
+.item .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.brand{font-size:13px;color:var(--soft);font-weight:600}
+.item h3{font-size:20px}
+.desc{font-size:14px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.price{font-family:Fraunces,serif;font-size:24px;margin-top:auto;padding-top:8px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.prog{font-size:14px;color:var(--soft)}
+.done{opacity:.6}
+.tag{display:inline-block;font-size:13px;font-weight:800;color:var(--ok)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{appearance:none;border:0;border-radius:12px;min-height:46px;padding:10px 18px;font-weight:800;cursor:pointer;background:var(--acc);color:var(--acc-ink)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.on{background:var(--ok);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.choice:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px;min-height:46px}
+.amount{position:relative;flex:1 1 120px}.amount input{padding-right:30px}.amount span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.free{grid-column:1/-1;background:var(--sky);border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:26px;border-radius:18px;align-items:center}
+.free h3{font-size:26px}.free p{margin:6px 0 0;color:var(--soft)}
+@media(max-width:640px){.free{grid-template-columns:1fr}}
+/* Panier */
+.cart{position:sticky;bottom:0;z-index:5;background:var(--ink);color:var(--bg);margin-top:40px}
+.cart .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.cart b{font-family:Fraunces,serif;font-size:22px}
+.cart[hidden]{display:none}
+/* Paiement */
+.pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;margin:40px auto 60px}
+@media(max-width:820px){.pay{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel h2{font-size:28px;margin-bottom:12px}
+.panel h3{font-size:20px;margin:20px 0 10px}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lines button{border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;padding:0 0 0 8px;min-height:auto}
+.total{display:flex;justify-content:space-between;font-family:Fraunces,serif;font-size:26px;padding-top:12px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;display:block}
+.choice input{width:auto;min-height:auto;margin-right:8px;accent-color:var(--acc)}
+.choice small{display:block;color:var(--soft);font-weight:400}
+.choice:has(input:checked){border-color:var(--acc)}
+.coord{background:var(--sky);border-radius:14px;padding:16px;margin-top:14px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.kv dt{color:var(--soft);font-size:14px}.kv dd{margin:0;font-weight:800;overflow-wrap:anywhere}
+.copy{border:0;background:var(--bg);border-radius:9px;padding:6px 10px;font-weight:700;cursor:pointer;min-height:36px}
+ol.steps{padding-left:20px;margin:10px 0 0}
+.err{color:var(--warn);font-weight:700;min-height:1.5em;margin:8px 0 0}
+.note{font-size:14px;color:var(--soft)}
+.back{display:inline-block;margin-top:24px;font-weight:700}
+.thanks{text-align:center;max-width:620px;margin:60px auto}
+.thanks h2{font-size:clamp(32px,5vw,48px)}
+.thanks p{font-size:18px;color:var(--soft)}
+footer{color:var(--soft);font-size:14px;padding:40px 0;text-align:center}
+.view[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.sway{transform-origin:200px 0;animation:sw 6s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Un petit garçon arrive au printemps</h1>
+      <p>Charles et Salomé attendent leur fils pour début avril 2027. Si vous souhaitez nous gâter, voici ce qui nous ferait plaisir.</p>
+      <span class="when"><b id="days">…</b> <span>jours avant le grand jour</span></span>
+    </div>
+    <svg viewBox="0 0 400 380" role="img" aria-label="Mobile de bébé avec une lune, des étoiles et un nuage">
+      <g class="sway">
+        <path d="M200 0V60M60 60H340" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+        <path d="M80 60v90M150 60v150M250 60v120M320 60v80" stroke="currentColor" stroke-width="2" opacity=".4"/>
+        <path d="M80 150l11 22 24 4-17 17 4 24-22-11-22 11 4-24-17-17 24-4z" fill="#ffb627"/>
+        <g transform="translate(150 250)"><circle r="46" fill="#ffd9a8"/><circle cx="20" cy="-14" r="44" fill="var(--sky)"/></g>
+        <g transform="translate(250 205)" fill="#ffffff"><circle cx="-34" cy="8" r="24"/><circle cx="0" cy="-8" r="32"/><circle cx="34" cy="6" r="24"/><rect x="-58" y="6" width="116" height="26" rx="13"/></g>
+        <path d="M320 140l8 16 18 3-13 13 3 18-16-8-16 8 3-18-13-13 18-3z" fill="#ff7a45"/>
+      </g>
+      <g fill="#ffffff" opacity=".9"><circle cx="40" cy="300" r="3"/><circle cx="360" cy="290" r="4"/><circle cx="330" cy="350" r="2.5"/><circle cx="60" cy="40" r="2.5"/></g>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section id="v-list" class="view">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Notre liste</h2>
+        <p>Choisissez un ou plusieurs cadeaux, ou participez au montant de votre choix. Le paiement se fait ensuite par Wero ou virement, sans aucun frais.</p>
+      </div>
+      <div class="grid" id="grid"><p class="note">Chargement de la liste…</p></div>
+    </div>
+    <div class="cart" id="cart" hidden>
+      <div class="wrap">
+        <span><span id="cartCount"></span> · <b id="cartTotal"></b></span>
+        <a class="btn" href="#paiement" id="goPay">Passer au paiement</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-pay" class="view" hidden>
+    <div class="wrap pay">
+      <div class="panel">
+        <h2>Votre cadeau</h2>
+        <ul class="lines" id="lines"></ul>
+        <div class="total"><span>Total</span><span id="payTotal"></span></div>
+        <label for="name">Votre prénom (ou vos prénoms)</label>
+        <input id="name" autocomplete="given-name" maxlength="80" placeholder="Ex. Mamie et Papi">
+        <label for="msg">Un petit mot pour nous (facultatif)</label>
+        <textarea id="msg" rows="3" maxlength="1000"></textarea>
+        <a class="back" href="#liste">← Revenir à la liste</a>
+      </div>
+      <div class="panel">
+        <h2>Paiement</h2>
+        <div class="choices" role="radiogroup" aria-label="Moyen de paiement">
+          <label class="choice"><input type="radio" name="method" id="m-wero" value="wero" checked>Wero<small>Instantané, avec un numéro de téléphone</small></label>
+          <label class="choice"><input type="radio" name="method" id="m-vir" value="virement">Virement<small>Avec notre IBAN</small></label>
+        </div>
+        <div id="lock">
+          <label for="code">Code d'accès (indiqué sur le faire-part)</label>
+          <div class="row"><input id="code" autocomplete="off" style="flex:1 1 160px"><button class="btn" id="unlock">Afficher</button></div>
+          <p class="note">Ce code protège nos coordonnées bancaires.</p>
+        </div>
+        <div id="coords" hidden></div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" id="confirm" hidden style="width:100%">C'est fait, j'ai envoyé le paiement</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-thanks" class="view" hidden>
+    <div class="wrap thanks">
+      <h2>Merci <span id="tName"></span> !</h2>
+      <p id="tText">Votre cadeau est bien noté. Nous avons hâte de vous présenter notre fils.</p>
+      <p class="note">Si nous ne voyons pas le paiement arriver, nous reviendrons vers vous.</p>
+      <a class="btn ghost" href="#liste">Revenir à la liste</a>
+    </div>
+  </section>
+</main>
+<footer>Charles & Salomé · Liste sans commission, tout l'argent nous parvient directement.</footer>
+
+<script src="config.js"></script>
+<script>
+{
+const C = window.LISTE_CONFIG, $ = (i) => document.getElementById(i);
+let items = [], pay = null;
+let cart = load("cart", {});   // { itemId|"free": cents }
+function load(k, d) { try { return JSON.parse(localStorage.getItem("ln_" + k)) ?? d; } catch { return d; } }
+function save() { try { localStorage.setItem("ln_cart", JSON.stringify(cart)); } catch {} }
+
+// Compte à rebours
+const due = new Date(C.dueDate + "T12:00:00"), now = new Date();
+$("days").textContent = Math.max(0, Math.ceil((due - now) / 864e5));
+
+const left = (it) => Math.max(0, it.price_cents - it.funded_cents);
+const toCents = (v) => Math.round(parseFloat(String(v).replace(",", ".")) * 100) || 0;
+
+function card(it) {
+  const rest = left(it), inCart = cart[it.id], full = rest === 0;
+  const pct = Math.min(100, Math.round((it.funded_cents / it.price_cents) * 100) || 0);
+  const img = window.safeUrl(it.image_url)
+    ? `<img src="${esc(it.image_url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'none',textContent:'♡'}))">`
+    : `<span class="none">♡</span>`;
+  let action;
+  if (full) action = `<span class="tag">Déjà offert, merci !</span>`;
+  else if (it.partial) action = inCart
+    ? `<div class="row"><button class="btn on" data-rm="${it.id}">${euros(inCart)} ajoutés · retirer</button></div>`
+    : `<div class="row"><div class="amount"><input inputmode="decimal" id="amt-${it.id}" value="${Math.min(50, rest / 100)}" aria-label="Montant de ma participation"><span>€</span></div><button class="btn" data-part="${it.id}">Participer</button></div>
+       <button class="btn ghost" data-all="${it.id}">Offrir le reste (${euros(rest)})</button>`;
+  else action = inCart
+    ? `<button class="btn on" data-rm="${it.id}">Ajouté · retirer</button>`
+    : `<button class="btn" data-all="${it.id}">Je l'offre</button>`;
+  const link = window.safeUrl(it.url) ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" class="note">Voir le produit</a>` : "";
+  return `<article class="item ${full ? "done" : ""}">
+    <div class="ph">${img}</div>
+    <div class="body">
+      ${it.brand ? `<span class="brand">${esc(it.brand)}</span>` : ""}
+      <h3>${esc(it.title)}</h3>
+      ${it.description ? `<p class="desc">${esc(it.description)}</p>` : ""}
+      ${link}
+      <div class="price">${euros(it.price_cents)}</div>
+      ${it.partial && !full ? `<div class="bar"><i style="width:${pct}%"></i></div><span class="prog">${euros(it.funded_cents)} déjà offerts, il reste ${euros(rest)}</span>` : ""}
+      ${action}
+    </div></article>`;
+}
+
+function freeCard() {
+  const v = cart.free;
+  return `<div class="free"><div><h3>Participation libre</h3><p>Pour une cagnotte qui nous aidera à équiper la maison, ou simplement pour faire plaisir.</p></div>
+    ${v ? `<div class="row"><button class="btn on" data-rm="free">${euros(v)} ajoutés · retirer</button></div>`
+        : `<div class="row"><div class="amount"><input inputmode="decimal" id="amt-free" placeholder="Montant" aria-label="Montant de la participation libre"><span>€</span></div><button class="btn" data-free>Ajouter</button></div>`}</div>`;
+}
+
+function render() {
+  // retire du panier ce qui n'existe plus ou est déjà offert
+  for (const k in cart) if (k !== "free") { const it = items.find((i) => i.id === k); if (!it || left(it) === 0) delete cart[k]; else if (cart[k] > left(it)) cart[k] = left(it); }
+  save();
+  $("grid").innerHTML = items.length ? items.map(card).join("") + freeCard() : freeCard();
+  const n = Object.keys(cart).length, tot = Object.values(cart).reduce((a, b) => a + b, 0);
+  $("cart").hidden = !n;
+  $("cartCount").textContent = n + (n > 1 ? " cadeaux" : " cadeau");
+  $("cartTotal").textContent = euros(tot);
+}
+
+$("grid").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.rm) delete cart[d.rm];
+  else if (d.all) { const it = items.find((i) => i.id === d.all); cart[it.id] = left(it); }
+  else if (d.part) {
+    const it = items.find((i) => i.id === d.part), v = toCents($("amt-" + it.id).value);
+    if (v <= 0) return $("amt-" + it.id).focus();
+    cart[it.id] = Math.min(v, left(it));
+  } else if ("free" in d) {
+    const v = toCents($("amt-free").value);
+    if (v <= 0) return $("amt-free").focus();
+    cart.free = v;
+  }
+  render();
+});
+
+// ---------- Paiement ----------
+const total = () => Object.values(cart).reduce((a, b) => a + b, 0);
+const method = () => document.querySelector("input[name=method]:checked").value;
+const reference = () => `Naissance ${($("name").value.trim() || "").slice(0, 40)}`.trim();
+
+function renderPay() {
+  const ls = Object.entries(cart).map(([k, v]) => {
+    const t = k === "free" ? "Participation libre" : (items.find((i) => i.id === k)?.title ?? "Article");
+    return `<li><span>${esc(t)} <button data-rm="${esc(k)}">retirer</button></span><b>${euros(v)}</b></li>`;
+  });
+  $("lines").innerHTML = ls.join("") || `<li>Votre panier est vide.</li>`;
+  $("payTotal").textContent = euros(total());
+  renderCoords();
+}
+$("lines").addEventListener("click", (e) => { const b = e.target.closest("[data-rm]"); if (b) { delete cart[b.dataset.rm]; save(); render(); renderPay(); } });
+
+function line(label, value, copy = true) {
+  return `<dt>${label}</dt><dd>${esc(value)}</dd><dd>${copy ? `<button class="copy" data-copy="${esc(value)}">Copier</button>` : ""}</dd>`;
+}
+function renderCoords() {
+  const box = $("coords");
+  if (!pay) { box.hidden = true; $("confirm").hidden = true; return; }
+  $("lock").hidden = true; box.hidden = false;
+  const amt = (total() / 100).toFixed(2).replace(".", ",");
+  if (method() === "wero") {
+    box.innerHTML = `<div class="coord"><dl class="kv">${line("Numéro Wero", pay.wero_phone || "Non renseigné")}${pay.wero_name ? line("Au nom de", pay.wero_name, false) : ""}${line("Montant", amt + " €")}${line("Message", reference())}</dl>
+      <ol class="steps"><li>Ouvrez l'application de votre banque, rubrique Wero.</li><li>Envoyez ${euros(total())} au numéro ci-dessus.</li><li>Revenez ici et confirmez.</li></ol></div>`;
+  } else {
+    box.innerHTML = `<div class="coord"><dl class="kv">${line("Titulaire", pay.holder || "", false)}${line("IBAN", pay.iban || "Non renseigné")}${pay.bic ? line("BIC", pay.bic) : ""}${line("Montant", amt + " €")}${line("Motif", reference())}</dl>
+      <p class="note">Le virement instantané arrive en quelques secondes, le virement classique en un à deux jours.</p></div>`;
+  }
+  $("confirm").hidden = !total();
+  $("confirm").textContent = `C'est fait, j'ai envoyé ${euros(total())}`;
+}
+$("coords").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copié"; setTimeout(() => (b.textContent = "Copier"), 1500); } catch { b.textContent = "Sélectionnez le texte"; }
+});
+document.querySelectorAll("input[name=method]").forEach((r) => r.addEventListener("change", renderCoords));
+$("name").addEventListener("input", renderCoords);
+
+async function unlock(code, silent) {
+  $("err").textContent = "";
+  try {
+    const r = await api("reveal_payment", { p_code: code });
+    if (r.error) { if (!silent) $("err").textContent = "Ce code ne fonctionne pas. Vérifiez le faire-part."; return; }
+    pay = r; try { sessionStorage.setItem("ln_code", code); } catch {}
+    renderCoords();
+  } catch (e) {
+    if (!silent) $("err").textContent = /trop_de/.test(e.message) ? "Trop d'essais, réessayez dans quelques minutes." : "Connexion impossible, réessayez.";
+  }
+}
+$("unlock").addEventListener("click", () => unlock($("code").value));
+$("code").addEventListener("keydown", (e) => { if (e.key === "Enter") unlock($("code").value); });
+
+$("confirm").addEventListener("click", async () => {
+  const name = $("name").value.trim();
+  if (!name) { $("err").textContent = "Indiquez votre prénom pour que nous puissions vous remercier."; $("name").focus(); return; }
+  const btn = $("confirm"); btn.disabled = true; $("err").textContent = "";
+  try {
+    const lines = Object.entries(cart).map(([k, v]) => ({ item_id: k === "free" ? null : k, amount_cents: v }));
+    const r = await api("declare_gift", { p_code: sessionStorage.getItem("ln_code") || $("code").value, p_name: name, p_message: $("msg").value, p_method: method(), p_lines: lines });
+    if (r.error) throw new Error(r.error);
+    cart = {}; save(); $("msg").value = "";
+    $("tName").textContent = name;
+    if (r.thanks_text) $("tText").textContent = r.thanks_text;
+    location.hash = "#merci";
+    loadItems();
+  } catch (e) {
+    $("err").textContent = "L'enregistrement n'a pas fonctionné. Réessayez dans un instant.";
+  } finally { btn.disabled = false; }
+});
+
+// ---------- Navigation ----------
+function route() {
+  const h = location.hash.slice(1);
+  let v = h === "paiement" && total() ? "pay" : h === "merci" ? "thanks" : "list";
+  for (const s of ["list", "pay", "thanks"]) $("v-" + s).hidden = s !== v;
+  if (v === "pay") renderPay();
+  if (v !== "list") window.scrollTo(0, document.querySelector("header").offsetHeight - 10);
+}
+addEventListener("hashchange", route);
+
+async function loadItems() {
+  try { items = await api("list_items"); render(); }
+  catch { $("grid").innerHTML = `<p class="err">La liste n'a pas pu se charger. Rechargez la page dans un instant.</p>`; }
+}
+loadItems().then(route);
+route();
+try { const c = sessionStorage.getItem("ln_code"); if (c) { $("code").value = c; unlock(c, true); } } catch {}
+}
+</script>
+</body>
+</html>

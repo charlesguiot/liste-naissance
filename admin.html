@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Liste de naissance</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#d6e8f4,#10283b);--bg:light-dark(#fff,#0b1c2a);--card:light-dark(#fff,#132c40);
+  --ink:light-dark(#12324a,#e8f1f8);--soft:light-dark(#4d6a80,#a9c0d2);--line:light-dark(#d9e4ec,#24435c);--acc:#ff7a45;
+  --ok:light-dark(#2f7d5b,#7fd1a8);--warn:light-dark(#b3412a,#ff9c84)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{background:var(--sky)}header .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-block:18px}
+header h1{font-size:28px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:0;background:transparent;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;min-height:44px}
+nav button[aria-current=true]{background:var(--bg)}
+.btn{appearance:none;border:0;border-radius:12px;min-height:44px;padding:10px 16px;font-weight:800;cursor:pointer;background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.small{min-height:36px;padding:6px 10px;font-size:14px}
+.btn.danger{background:var(--warn)}
+.btn:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea,select{width:100%;border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg);font-size:16px;min-height:44px}
+label{display:block;font-weight:700;margin:12px 0 5px}
+.check{display:flex;gap:8px;align-items:center;font-weight:600;margin:12px 0}.check input{width:auto;min-height:auto;accent-color:var(--acc)}
+section{padding:28px 0 60px}
+section[hidden],[hidden]{display:none!important}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:20px}
+.panel h2{font-size:22px;margin-bottom:8px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
+.fig{background:var(--sky);border-radius:14px;padding:14px 16px}.fig b{display:block;font-family:Fraunces,serif;font-size:30px}.fig span{color:var(--soft);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+td small{color:var(--soft);display:block}
+.st-recu{color:var(--ok);font-weight:800}.st-non_recu{color:var(--warn);font-weight:800}
+.items{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px}
+.it img,.thumb{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px}
+.it .t{font-weight:800}.it small{color:var(--soft);display:block}
+.preview{width:120px;height:120px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.msg{min-height:1.5em;font-weight:700;margin:8px 0 0}.msg.err{color:var(--warn)}.msg.ok{color:var(--ok)}
+.note{color:var(--soft);font-size:14px}
+.login{max-width:420px;margin:12vh auto;padding:0 20px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft)}.it{grid-template-columns:48px minmax(0,1fr)}.it .row{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <h1>Espace parents</h1>
+  <label for="pw">Mot de passe</label>
+  <input id="pw" type="password" autocomplete="current-password">
+  <p class="msg err" id="loginMsg"></p>
+  <button class="btn" id="loginBtn" style="width:100%">Entrer</button>
+</div>
+
+<div id="app" hidden>
+<header><div class="wrap">
+  <h1>Notre liste</h1>
+  <nav>
+    <button data-tab="dons" aria-current="true">Dons</button>
+    <button data-tab="articles">Articles</button>
+    <button data-tab="reglages">Réglages</button>
+    <a class="btn ghost small" href="./" target="_blank" rel="noopener" style="align-self:center;text-decoration:none">Voir la page invités</a>
+  </nav>
+</div></header>
+
+<section id="t-dons"><div class="wrap">
+  <div class="figs" id="figs"></div>
+  <div class="panel">
+    <div class="row" style="justify-content:space-between"><h2>Dons déclarés</h2><button class="btn ghost small" id="copyCsv">Copier en CSV</button></div>
+    <p class="note">Comparez avec votre compte, puis passez chaque don en « Reçu ». Un don marqué « Non reçu » ne compte plus dans les montants financés.</p>
+    <table class="stack"><thead><tr><th>Date</th><th>Prénom</th><th>Montant</th><th>Moyen</th><th>Détail</th><th>Statut</th></tr></thead><tbody id="gifts"></tbody></table>
+  </div>
+</div></section>
+
+<section id="t-articles" hidden><div class="wrap">
+  <div class="panel">
+    <h2 id="formTitle">Ajouter un article</h2>
+    <label for="f-url">Lien du produit</label>
+    <div class="row"><input id="f-url" type="url" placeholder="https://…" style="flex:1 1 240px"><button class="btn" id="importBtn">Importer</button></div>
+    <p class="msg" id="importMsg"></p>
+    <div class="row" style="align-items:flex-start;gap:20px">
+      <img class="preview" id="f-prev" alt="" referrerpolicy="no-referrer" hidden>
+      <div style="flex:1 1 300px">
+        <div class="two">
+          <div><label for="f-title">Nom</label><input id="f-title"></div>
+          <div><label for="f-brand">Marque</label><input id="f-brand"></div>
+          <div><label for="f-price">Prix (€)</label><input id="f-price" inputmode="decimal"></div>
+          <div><label for="f-img">Lien de l'image</label><input id="f-img" type="url"></div>
+        </div>
+        <label for="f-desc">Description</label><textarea id="f-desc" rows="3"></textarea>
+        <label class="check"><input type="checkbox" id="f-partial"> Participation partielle possible (barre de progression)</label>
+        <label class="check"><input type="checkbox" id="f-hidden"> Masquer de la page invités</label>
+        <div class="row"><button class="btn" id="saveItem">Enregistrer l'article</button><button class="btn ghost" id="resetItem">Vider le formulaire</button></div>
+        <p class="msg" id="itemMsg"></p>
+      </div>
+    </div>
+  </div>
+  <div class="panel"><h2>Articles de la liste</h2><div class="items" id="items"></div></div>
+</div></section>
+
+<section id="t-reglages" hidden><div class="wrap">
+  <div class="panel">
+    <h2>Coordonnées de paiement</h2>
+    <p class="note">Visibles seulement par les invités qui saisissent le code d'accès.</p>
+    <div class="two">
+      <div><label for="s-holder">Titulaire du compte</label><input id="s-holder"></div>
+      <div><label for="s-iban">IBAN</label><input id="s-iban"></div>
+      <div><label for="s-bic">BIC</label><input id="s-bic"></div>
+      <div><label for="s-wero">Numéro Wero</label><input id="s-wero" inputmode="tel"></div>
+      <div><label for="s-weroname">Nom affiché sur Wero</label><input id="s-weroname"></div>
+    </div>
+    <label for="s-thanks">Message de remerciement après un don</label>
+    <textarea id="s-thanks" rows="2" placeholder="Merci infiniment, nous avons hâte de vous présenter notre fils."></textarea>
+    <h2 style="margin-top:24px">Accès</h2>
+    <div class="two">
+      <div><label for="s-code">Nouveau code invités</label><input id="s-code" autocomplete="off" placeholder="Laisser vide pour garder l'actuel"><p class="note" id="codeState"></p></div>
+      <div><label for="s-newpw">Nouveau mot de passe admin</label><input id="s-newpw" type="password" autocomplete="new-password" placeholder="Laisser vide pour garder l'actuel"></div>
+    </div>
+    <p class="note">Choisissez un code invités d'au moins 6 lettres, facile à écrire sur un faire-part (pas de majuscules à respecter).</p>
+    <button class="btn" id="saveSettings">Enregistrer</button>
+    <p class="msg" id="setMsg"></p>
+  </div>
+</div></section>
+</div>
+
+<script src="config.js"></script>
+<script>
+{
+const $ = (i) => document.getElementById(i), C = window.LISTE_CONFIG;
+let pw = "", items = [], gifts = [], editing = null;
+try { pw = sessionStorage.getItem("ln_admin") || ""; } catch {}
+const toCents = (v) => Math.round(parseFloat(String(v).replace(/\s/g, "").replace(",", ".")) * 100);
+const fmtDate = (d) => new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const ST = { declare: "Déclaré", recu: "Reçu", non_recu: "Non reçu" };
+function say(el, text, ok) { $(el).textContent = text; $(el).className = "msg " + (ok ? "ok" : "err"); }
+
+async function login(p, silent) {
+  try {
+    if (!(await api("admin_login", { p_pw: p }))) { if (!silent) say("loginMsg", "Mot de passe incorrect."); return; }
+    pw = p; try { sessionStorage.setItem("ln_admin", p); } catch {}
+    $("login").hidden = true; $("app").hidden = false;
+    loadAll();
+  } catch (e) { if (!silent) say("loginMsg", /trop_de/.test(e.message) ? "Trop d'essais, attendez 10 minutes." : "Connexion impossible."); }
+}
+$("loginBtn").addEventListener("click", () => login($("pw").value));
+$("pw").addEventListener("keydown", (e) => e.key === "Enter" && login($("pw").value));
+if (pw) login(pw, true);
+
+document.querySelector("nav").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-tab]"); if (!b) return;
+  document.querySelectorAll("nav [data-tab]").forEach((x) => x.setAttribute("aria-current", x === b));
+  for (const t of ["dons", "articles", "reglages"]) $("t-" + t).hidden = t !== b.dataset.tab;
+});
+
+async function loadAll() { await Promise.all([loadGifts(), loadItems(), loadSettings()]); }
+
+// ---------- Dons ----------
+async function loadGifts() { gifts = await api("admin_gifts", { p_pw: pw }); renderGifts(); }
+function renderGifts() {
+  const sum = (f) => gifts.filter(f).reduce((a, g) => a + g.total_cents, 0);
+  const figs = [
+    [euros(sum((g) => g.status !== "non_recu")), "promis au total"],
+    [euros(sum((g) => g.status === "recu")), "reçus et vérifiés"],
+    [euros(sum((g) => g.status === "declare")), `à vérifier (${gifts.filter((g) => g.status === "declare").length} dons)`],
+    [gifts.filter((g) => g.status !== "non_recu").length, "dons"],
+  ];
+  $("figs").innerHTML = figs.map(([b, s]) => `<div class="fig"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  $("gifts").innerHTML = gifts.map((g) => `<tr>
+    <td>${esc(fmtDate(g.created_at))}</td>
+    <td><b>${esc(g.name)}</b>${g.message ? `<small>« ${esc(g.message)} »</small>` : ""}</td>
+    <td><b>${euros(g.total_cents)}</b></td>
+    <td>${g.method === "wero" ? "Wero" : "Virement"}</td>
+    <td>${(g.lines || []).map((l) => `${esc(l.title)} : ${euros(l.amount_cents)}`).join("<br>")}</td>
+    <td><select data-gift="${esc(g.id)}" class="st-${esc(g.status)}" aria-label="Statut">${Object.entries(ST).map(([k, v]) => `<option value="${k}" ${k === g.status ? "selected" : ""}>${v}</option>`).join("")}</select></td>
+  </tr>`).join("") || `<tr><td colspan="6" class="note">Aucun don pour l'instant.</td></tr>`;
+}
+$("gifts").addEventListener("change", async (e) => {
+  const s = e.target.closest("[data-gift]"); if (!s) return;
+  await api("admin_set_status", { p_pw: pw, p_id: s.dataset.gift, p_status: s.value });
+  gifts.find((g) => g.id === s.dataset.gift).status = s.value; renderGifts(); loadItems();
+});
+$("copyCsv").addEventListener("click", async (e) => {
+  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = [["Date", "Prénom", "Montant", "Moyen", "Détail", "Message", "Statut"].map(q).join(";")]
+    .concat(gifts.map((g) => [fmtDate(g.created_at), g.name, (g.total_cents / 100).toFixed(2).replace(".", ","), g.method, (g.lines || []).map((l) => l.title).join(" + "), g.message, ST[g.status]].map(q).join(";")));
+  try { await navigator.clipboard.writeText(rows.join("\n")); e.target.textContent = "Copié"; } catch { e.target.textContent = "Copie impossible"; }
+  setTimeout(() => (e.target.textContent = "Copier en CSV"), 1500);
+});
+
+// ---------- Articles ----------
+async function loadItems() { items = await api("admin_items", { p_pw: pw }); renderItems(); }
+function renderItems() {
+  $("items").innerHTML = items.map((it, i) => `<div class="it">
+    ${safeUrl(it.image_url) ? `<img src="${esc(it.image_url)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}
+    <div><span class="t">${esc(it.title)}</span>${it.hidden ? " <small style='display:inline'>(masqué)</small>" : ""}
+      <small>${esc(it.brand || "")} · ${euros(it.price_cents)} · ${it.funded_cents >= it.price_cents ? "offert" : `${euros(it.funded_cents)} financés`}${it.partial ? " · partiel" : ""}</small></div>
+    <div class="row">
+      <button class="btn ghost small" data-up="${i}" ${i ? "" : "disabled"} aria-label="Monter">↑</button>
+      <button class="btn ghost small" data-down="${i}" ${i < items.length - 1 ? "" : "disabled"} aria-label="Descendre">↓</button>
+      <button class="btn ghost small" data-edit="${i}">Modifier</button>
+      <button class="btn ghost small" data-del="${i}">Supprimer</button>
+    </div></div>`).join("") || `<p class="note">Aucun article. Collez un lien ci-dessus pour commencer.</p>`;
+}
+$("items").addEventListener("click", async (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.edit) { fill(items[+d.edit]); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  if (d.del) {
+    if (b.textContent !== "Confirmer ?") { b.textContent = "Confirmer ?"; b.classList.add("danger"); return; }
+    await api("admin_delete_item", { p_pw: pw, p_id: items[+d.del].id }); return loadItems();
+  }
+  const i = +(d.up ?? d.down), j = d.up != null ? i - 1 : i + 1;
+  [items[i], items[j]] = [items[j], items[i]]; renderItems();
+  await api("admin_reorder", { p_pw: pw, p_ids: items.map((x) => x.id) });
+});
+
+function fill(it) {
+  editing = it?.id || null;
+  $("formTitle").textContent = editing ? "Modifier l'article" : "Ajouter un article";
+  $("f-url").value = it?.url || ""; $("f-title").value = it?.title || ""; $("f-brand").value = it?.brand || "";
+  $("f-price").value = it?.price_cents ? (it.price_cents / 100).toString().replace(".", ",") : "";
+  $("f-img").value = it?.image_url || ""; $("f-desc").value = it?.description || "";
+  $("f-partial").checked = !!it?.partial; $("f-hidden").checked = !!it?.hidden;
+  preview(); $("itemMsg").textContent = ""; $("importMsg").textContent = "";
+}
+function preview() { const u = safeUrl($("f-img").value.trim()); $("f-prev").hidden = !u; if (u) $("f-prev").src = u; }
+$("f-img").addEventListener("input", preview);
+$("resetItem").addEventListener("click", () => fill(null));
+
+$("importBtn").addEventListener("click", async () => {
+  const url = $("f-url").value.trim(); if (!/^https?:\/\//.test(url)) return say("importMsg", "Collez un lien complet, qui commence par https://");
+  const b = $("importBtn"); b.disabled = true; say("importMsg", "Lecture de la page…", true);
+  try {
+    const r = await fetch(`${C.supabaseUrl}/functions/v1/import-link`, { method: "POST", headers: { apikey: C.supabaseKey, Authorization: `Bearer ${C.supabaseKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ pw, url }) }).then((r) => r.json());
+    if (r.error) throw new Error(r.error);
+    if (r.title) $("f-title").value = r.title;
+    if (r.brand) $("f-brand").value = r.brand;
+    if (r.description) $("f-desc").value = r.description;
+    if (r.image_url) $("f-img").value = r.image_url;
+    if (r.price_cents) $("f-price").value = (r.price_cents / 100).toString().replace(".", ",");
+    if (r.url) $("f-url").value = r.url;
+    $("f-partial").checked = (r.price_cents || 0) >= 15000;
+    preview();
+    const miss = [!r.title && "nom", !r.image_url && "image", !r.price_cents && "prix"].filter(Boolean);
+    say("importMsg", miss.length ? `Import partiel : complétez ${miss.join(", ")} à la main.` : "Importé. Vérifiez puis enregistrez.", !miss.length);
+  } catch { say("importMsg", "Ce site bloque la lecture automatique. Remplissez les champs à la main (clic droit sur la photo du produit › Copier l'adresse de l'image)."); }
+  finally { b.disabled = false; }
+});
+
+$("saveItem").addEventListener("click", async () => {
+  const price = toCents($("f-price").value), title = $("f-title").value.trim();
+  if (!title) return say("itemMsg", "Le nom est obligatoire.");
+  if (!(price > 0)) return say("itemMsg", "Indiquez un prix.");
+  const img = $("f-img").value.trim(), url = $("f-url").value.trim();
+  await api("admin_save_item", { p_pw: pw, p_item: { id: editing, title, brand: $("f-brand").value.trim(), description: $("f-desc").value.trim(),
+    image_url: safeUrl(img) || null, url: safeUrl(url) || null, price_cents: price, partial: $("f-partial").checked, hidden: $("f-hidden").checked } });
+  fill(null); say("itemMsg", "Article enregistré.", true); loadItems();
+});
+
+// ---------- Réglages ----------
+const S = { holder: "s-holder", iban: "s-iban", bic: "s-bic", wero_phone: "s-wero", wero_name: "s-weroname", thanks_text: "s-thanks" };
+async function loadSettings() {
+  const s = await api("admin_get_settings", { p_pw: pw });
+  for (const k in S) $(S[k]).value = s[k] || "";
+  $("codeState").textContent = s.has_guest_code ? "Un code est déjà en place." : "Aucun code : les invités ne peuvent pas encore payer.";
+}
+$("saveSettings").addEventListener("click", async () => {
+  const s = {}; for (const k in S) s[k] = $(S[k]).value.trim();
+  const code = $("s-code").value.trim(), npw = $("s-newpw").value;
+  if (code && code.length < 6) return say("setMsg", "Le code invités doit faire au moins 6 caractères.");
+  if (npw && npw.length < 8) return say("setMsg", "Le mot de passe doit faire au moins 8 caractères.");
+  try {
+    await api("admin_save_settings", { p_pw: pw, p_s: s, p_new_code: code, p_new_pw: npw });
+    if (npw) { pw = npw; try { sessionStorage.setItem("ln_admin", npw); } catch {} }
+    $("s-code").value = ""; $("s-newpw").value = "";
+    say("setMsg", "Enregistré." + (code ? ` Nouveau code invités : ${code.toLowerCase()}` : ""), true); loadSettings();
+  } catch { say("setMsg", "L'enregistrement a échoué."); }
+});
+}
+</script>
+</body>
+</html>
