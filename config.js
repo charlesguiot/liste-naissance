@@ -1,7 +1,7 @@
 // Connexion à la base Supabase (clé publique : elle peut être visible, les données sensibles sont protégées côté serveur)
 window.LISTE_CONFIG = {
-  supabaseUrl: "https://VOTRE-PROJET.supabase.co",
-  supabaseKey: "VOTRE_CLE_PUBLIQUE",
+  supabaseUrl: "https://ifrrcjcbfzbeyevnkinq.supabase.co",
+  supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlmcnJjamNiZnpiZXlldm5raW5xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NTgzNTIsImV4cCI6MjExMzMzNDM1Mn0.5pRM9K6wPNl26fW4WbYwdfSpIKEt05QpRwxMNk49TJA",
   parents: "Charles & Salomé",
   dueDate: "2027-04-05",
 };

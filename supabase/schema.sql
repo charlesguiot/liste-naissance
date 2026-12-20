@@ -38,6 +38,8 @@ create table if not exists public.gift_lines (
   item_title text,
   amount_cents integer not null check (amount_cents > 0)
 );
+create index if not exists gift_lines_gift_id_idx on public.gift_lines(gift_id);
+create index if not exists gift_lines_item_id_idx on public.gift_lines(item_id);
 
 -- Réglages privés (une seule ligne)
 create table if not exists public.settings (
