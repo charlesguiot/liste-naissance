@@ -92,6 +92,9 @@ Deno.serve(async (req) => {
       signal: AbortSignal.timeout(12000),
     });
     const html = (await res.text()).slice(0, 3_000_000);
+    if (!res.ok || /<title[^>]*>\s*(just a moment|access denied|attention required|pardon our interruption)/i.test(html)) {
+      return json({ error: "site_bloque" });
+    }
     const ld = fromJsonLd(html);
     const titleTag = html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1];
 
