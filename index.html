@@ -159,14 +159,14 @@ footer{color:var(--soft);font-size:14px;padding:40px 0;text-align:center}
       <div class="wrap game">
         <div class="game-side">
           <h2>Aide Salomé et Charles à envoyer des biberons à leur bébé</h2>
-          <p>40 secondes. Déplacez les parents et lancez un biberon d'un clic ou d'un appui. Le berceau bouge, et les nuages et les cigognes arrêtent les biberons.</p>
+          <p>30 secondes. Déplacez les parents et lancez un biberon d'un clic ou d'un appui. Le berceau bouge, et les nuages et les cigognes arrêtent les biberons.</p>
           <p class="note">Ordinateur : flèches ← → et barre d'espace.</p>
           <h3>Classement</h3>
           <ol class="board" id="board"><li class="note">Pas encore de score.</li></ol>
         </div>
         <div class="stage">
           <canvas id="cv" width="400" height="560" aria-label="Jeu des biberons"></canvas>
-          <div class="hud"><span>Biberons reçus : <b id="hits">0</b></span><span><b id="time">40</b> s</span></div>
+          <div class="hud"><span>Biberons reçus : <b id="hits">0</b></span><span><b id="time">30</b> s</span></div>
           <div class="overlay" id="ov">
             <div id="ov-start"><p class="big">Prêts ?</p><button class="btn" id="play">Jouer</button></div>
             <div id="ov-end" hidden>
@@ -375,14 +375,14 @@ let G = null, raf = 0;
 function fitCanvas() { const d = Math.min(2, window.devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
 fitCanvas();
 function newGame() {
-  return { t: 40, last: 0, hits: 0, px: W / 2, cool: 0, keys: {}, bottles: [], fx: [],
+  return { t: 30, last: 0, hits: 0, px: W / 2, cool: 0, keys: {}, bottles: [], fx: [],
     crib: { x: W / 2, v: 70, y: 118 },
     clouds: [0, 1, 2].map((i) => ({ x: Math.random() * W, y: 200 + i * 70, w: 70 + Math.random() * 40, v: (i % 2 ? -1 : 1) * (30 + Math.random() * 30) })),
     birds: [], nextBird: 4 };
 }
 function throwBottle() { if (!G || G.t <= 0 || G.cool > 0) return; G.bottles.push({ x: G.px, y: H - 150 }); G.cool = 0.32; }
 function step(dt) {
-  const g = G, el = 40 - g.t;
+  const g = G, el = (30 - g.t) * 4 / 3;
   g.t = Math.max(0, g.t - dt); g.cool = Math.max(0, g.cool - dt);
   if (g.keys.ArrowLeft) g.px -= 260 * dt; if (g.keys.ArrowRight) g.px += 260 * dt;
   g.px = Math.max(40, Math.min(W - 40, g.px));
@@ -496,7 +496,7 @@ function loop(ts) {
   if (G.t > 0) raf = requestAnimationFrame(loop); else endGame();
 }
 function startGame() {
-  cancelAnimationFrame(raf); G = newGame(); $("hits").textContent = "0"; $("time").textContent = "40";
+  cancelAnimationFrame(raf); G = newGame(); $("hits").textContent = "0"; $("time").textContent = "30";
   $("ov").hidden = true; raf = requestAnimationFrame(loop);
 }
 function endGame() {
@@ -542,6 +542,7 @@ function route() {
   const h = location.hash.slice(1);
   let v = !items ? "gate" : h === "paiement" && total() ? "pay" : h === "merci" ? "thanks" : "list";
   for (const s of ["gate", "list", "pay", "thanks"]) $("v-" + s).hidden = s !== v;
+  $("toGame").style.display = v === "pay" || v === "thanks" ? "none" : "";
   if (v === "pay") { renderPay(); loadPay(); }
   if (v === "pay" || v === "thanks") window.scrollTo(0, document.querySelector("header").offsetHeight - 10);
 }
