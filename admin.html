@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin · Liste de naissance</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--sky:light-dark(#d6e8f4,#10283b);--bg:light-dark(#fff,#0b1c2a);--card:light-dark(#fff,#132c40);
@@ -130,9 +132,6 @@ td small{color:var(--soft);display:block}
       <div><label for="s-wero">Numéro Wero</label><input id="s-wero" inputmode="tel"></div>
       <div><label for="s-weroname">Nom affiché sur Wero</label><input id="s-weroname"></div>
     </div>
-    <label for="s-qrfile">QR code Wero (facultatif)</label>
-    <p class="note">Dans l'app de ta banque, rubrique Wero, ouvre ton QR code et fais une capture d'écran, puis recadre-la sur le QR. Il s'affichera aux invités qui paient depuis un ordinateur.</p>
-    <div class="row"><img id="s-qrprev" class="preview" alt="QR code Wero" hidden><input type="file" id="s-qrfile" accept="image/*" style="flex:1 1 220px"><button class="btn ghost small" id="s-qrdel" hidden>Retirer le QR</button></div>
     <label for="s-thanks">Message de remerciement après un don</label>
     <textarea id="s-thanks" rows="2" placeholder="Merci infiniment, nous avons hâte de vous présenter notre fils."></textarea>
     <h2 style="margin-top:24px">Accès</h2>
@@ -310,26 +309,13 @@ function applyPending() {
 
 // ---------- Réglages ----------
 const S = { holder: "s-holder", iban: "s-iban", bic: "s-bic", wero_phone: "s-wero", wero_name: "s-weroname", thanks_text: "s-thanks" };
-let qr = "";
-function showQr() { $("s-qrprev").hidden = !qr; $("s-qrdel").hidden = !qr; if (qr) $("s-qrprev").src = qr; }
-$("s-qrdel").addEventListener("click", () => { qr = ""; $("s-qrfile").value = ""; showQr(); say("setMsg", "QR retiré : pensez à enregistrer.", true); });
-$("s-qrfile").addEventListener("change", async () => {
-  const f = $("s-qrfile").files[0]; if (!f) return;
-  try {
-    const bmp = await createImageBitmap(f), k = Math.min(1, 480 / Math.max(bmp.width, bmp.height));
-    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-    qr = c.toDataURL("image/png"); showQr(); say("setMsg", "QR chargé : pensez à enregistrer.", true);
-  } catch { say("setMsg", "Image illisible, essayez une capture PNG ou JPEG."); }
-});
 async function loadSettings() {
   const s = await api("admin_get_settings", { p_pw: pw });
-  qr = /^data:image\//.test(s.wero_qr || "") ? s.wero_qr : ""; showQr();
   for (const k in S) $(S[k]).value = s[k] || "";
   $("codeState").textContent = s.has_guest_code ? "Un code est déjà en place." : "Aucun code : les invités ne peuvent pas encore payer.";
 }
 $("saveSettings").addEventListener("click", async () => {
-  const s = { wero_qr: qr }; for (const k in S) s[k] = $(S[k]).value.trim();
+  const s = {}; for (const k in S) s[k] = $(S[k]).value.trim();
   const code = $("s-code").value.trim(), npw = $("s-newpw").value;
   if (code && code.length < 6) return say("setMsg", "Le code invités doit faire au moins 6 caractères.");
   if (npw && npw.length < 8) return say("setMsg", "Le mot de passe doit faire au moins 8 caractères.");
