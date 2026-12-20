@@ -291,3 +291,77 @@ grant execute on function public.ping(), public.list_items(text), public.reveal_
   public.admin_gifts(text), public.admin_set_status(text,uuid,text), public.admin_delete_gift(text,uuid),
   public.admin_get_settings(text), public.admin_save_settings(text,json,text,text)
   to anon, authenticated;
+
+-- ---------- Ajouts : QR Wero et jeu des biberons ----------
+alter table public.settings add column if not exists wero_qr text;
+
+create or replace function public.reveal_payment(p_code text)
+returns json language plpgsql security definer set search_path = public, extensions as $$
+declare s settings;
+begin
+  if not _check_guest(p_code) then return json_build_object('error', 'code_invalide'); end if;
+  select * into s from settings where id = 1;
+  return json_build_object('holder', s.holder, 'iban', s.iban, 'bic', s.bic,
+                           'wero_phone', s.wero_phone, 'wero_name', s.wero_name, 'wero_qr', s.wero_qr);
+end $$;
+
+create or replace function public.admin_get_settings(p_pw text)
+returns json language plpgsql security definer set search_path = public, extensions as $$
+declare s settings;
+begin
+  perform _require_admin(p_pw);
+  select * into s from settings where id = 1;
+  return json_build_object('holder', s.holder, 'iban', s.iban, 'bic', s.bic, 'wero_phone', s.wero_phone,
+    'wero_name', s.wero_name, 'wero_qr', s.wero_qr, 'thanks_text', s.thanks_text, 'has_guest_code', s.guest_code_hash is not null);
+end $$;
+
+create or replace function public.admin_save_settings(p_pw text, p_s json, p_new_code text, p_new_pw text)
+returns void language plpgsql security definer set search_path = public, extensions as $$
+begin
+  perform _require_admin(p_pw);
+  if length(coalesce(p_s->>'wero_qr','')) > 300000 then raise exception 'image_trop_lourde'; end if;
+  update settings set holder = p_s->>'holder', iban = p_s->>'iban', bic = p_s->>'bic',
+    wero_phone = p_s->>'wero_phone', wero_name = p_s->>'wero_name', thanks_text = p_s->>'thanks_text',
+    wero_qr = nullif(p_s->>'wero_qr','')
+  where id = 1;
+  if length(trim(coalesce(p_new_code,''))) > 0 then
+    update settings set guest_code_hash = crypt(lower(trim(p_new_code)), gen_salt('bf')) where id = 1;
+  end if;
+  if length(coalesce(p_new_pw,'')) > 0 then
+    if length(p_new_pw) < 8 then raise exception 'mot_de_passe_trop_court'; end if;
+    update settings set admin_hash = crypt(p_new_pw, gen_salt('bf')) where id = 1;
+  end if;
+end $$;
+
+-- Jeu des biberons : classement
+create table if not exists public.scores (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  name text not null,
+  score integer not null check (score between 0 and 300)
+);
+alter table public.scores enable row level security;
+revoke all on public.scores from anon, authenticated;
+
+create or replace function public.submit_score(p_code text, p_name text, p_score integer)
+returns json language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if not _check_guest(p_code) then return json_build_object('error', 'code_invalide'); end if;
+  if length(trim(coalesce(p_name,''))) = 0 or p_score is null or p_score < 0 or p_score > 300 then raise exception 'score_invalide'; end if;
+  insert into scores(name, score) values (left(trim(p_name), 30), p_score);
+  return top_scores(p_code);
+end $$;
+
+create or replace function public.top_scores(p_code text)
+returns json language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if not _check_guest(p_code) then return json_build_object('error', 'code_invalide'); end if;
+  return coalesce((select json_agg(x) from (select name, score from scores order by score desc, created_at asc limit 10) x), '[]'::json);
+end $$;
+
+create or replace function public.admin_delete_score(p_pw text, p_name text)
+returns void language plpgsql security definer set search_path = public, extensions as $$
+begin perform _require_admin(p_pw); delete from scores where name = p_name; end $$;
+
+revoke execute on function public.submit_score(text,text,integer), public.top_scores(text), public.admin_delete_score(text,text) from public;
+grant execute on function public.submit_score(text,text,integer), public.top_scores(text), public.admin_delete_score(text,text) to anon, authenticated;

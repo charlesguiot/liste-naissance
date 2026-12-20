@@ -32,32 +32,47 @@ button,input,textarea{font:inherit;color:inherit}
 .intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin:48px 0 20px}
 .intro h2{font-size:clamp(28px,4vw,40px)}
 .intro p{margin:0;color:var(--soft);max-width:52ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.item .ph{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;overflow:hidden}
-.item .ph img{width:100%;height:100%;object-fit:contain;padding:12px}
-.item .ph .none{font-family:Fraunces,serif;font-size:56px;color:var(--line)}
-.item .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.brand{font-size:13px;color:var(--soft);font-weight:600}
-.item h3{font-size:20px}
-.desc{font-size:14px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
-.price{font-family:Fraunces,serif;font-size:24px;margin-top:auto;padding-top:8px}
-.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.item .ph{aspect-ratio:3/2;background:#fff;display:grid;place-items:center;overflow:hidden}
+.item .ph img{width:100%;height:100%;object-fit:contain;padding:10px}
+.item .ph .none{font-family:Fraunces,serif;font-size:48px;color:#c9d7e2}
+.item .body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px}.meta a{color:var(--soft);font-weight:700}
+.brand{font-size:13px;color:var(--soft);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item h3{font-size:18px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pricerow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:auto;padding-top:4px}
+.price{font-family:Fraunces,serif;font-size:22px}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
 .prog{font-size:14px;color:var(--soft)}
 .done{opacity:.6}
-.tag{display:inline-block;font-size:13px;font-weight:800;color:var(--ok)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn{appearance:none;border:0;border-radius:12px;min-height:46px;padding:10px 18px;font-weight:800;cursor:pointer;background:var(--acc);color:var(--acc-ink)}
+.tag{display:inline-block;font-size:14px;font-weight:800;color:var(--ok);padding:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row.nowrap{flex-wrap:nowrap}.row.nowrap .amount{flex:1 1 70px}
+.linkbtn{border:0;background:none;padding:2px 0;color:var(--soft);font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer;align-self:flex-start;min-height:32px}
+.btn{appearance:none;border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;min-height:44px;padding:10px 16px;font-weight:800;cursor:pointer;background:var(--acc);color:var(--acc-ink)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .btn.on{background:var(--ok);color:#fff}
 .btn:disabled{opacity:.5;cursor:default}
-.btn:focus-visible,input:focus-visible,textarea:focus-visible,.choice:focus-within{outline:3px solid var(--acc);outline-offset:2px}
-input,textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px;min-height:46px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.choice:focus-within,.linkbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px;min-height:44px}
 .amount{position:relative;flex:1 1 120px}.amount input{padding-right:30px}.amount span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
-.free{grid-column:1/-1;background:var(--sky);border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:26px;border-radius:18px;align-items:center}
+.free{grid-column:1/-1;background:var(--sky);border:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;padding:22px 26px;border-radius:18px;align-items:center;margin-bottom:6px}
 .free h3{font-size:26px}.free p{margin:6px 0 0;color:var(--soft)}
 @media(max-width:640px){.free{grid-template-columns:1fr}}
+/* Jeu */
+.game-band{background:var(--sky);margin-top:56px;padding:40px 0}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:32px;align-items:start}
+@media(max-width:820px){.game{grid-template-columns:1fr}}
+.game h2{font-size:clamp(26px,3.6vw,36px)}.game h3{font-size:20px;margin-top:20px}
+.game-side p{color:var(--soft)}
+.board{padding-left:24px;margin:8px 0 0}.board li{padding:4px 0;font-weight:600}.board b{float:right;font-family:Fraunces,serif}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#bcdcf2;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage canvas{display:block;width:100%;height:auto}
+.hud{position:absolute;inset:10px 12px auto;display:flex;justify-content:space-between;color:#12324a;font-weight:800;pointer-events:none}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(18,50,74,.55);color:#fff;padding:24px;text-align:center}
+.overlay[hidden]{display:none}.overlay .big{font-family:Fraunces,serif;font-size:30px;margin:0 0 14px}
+.overlay label{color:#fff}.overlay input{background:#fff;color:#12324a}.overlay .linkbtn{color:#fff;margin:10px auto 0}.overlay .err{color:#ffd0c4}
 /* Panier */
 .cart{position:sticky;bottom:0;z-index:5;background:var(--ink);color:var(--bg);margin-top:40px}
 .cart .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
@@ -83,6 +98,8 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center}
 .kv dt{color:var(--soft);font-size:14px}.kv dd{margin:0;font-weight:800;overflow-wrap:anywhere}
 .copy{border:0;background:var(--bg);border-radius:9px;padding:6px 10px;font-weight:700;cursor:pointer;min-height:36px}
+.qr{display:flex;gap:14px;align-items:center;margin-bottom:12px}.qr img{width:140px;height:140px;object-fit:contain;background:#fff;border-radius:10px;padding:6px}.qr p{margin:0}
+@media(hover:none) and (pointer:coarse){.qr{display:none}}
 ol.steps{padding-left:20px;margin:10px 0 0}
 .err{color:var(--warn);font-weight:700;min-height:1.5em;margin:8px 0 0}
 .note{font-size:14px;color:var(--soft)}
@@ -103,7 +120,8 @@ footer{color:var(--soft);font-size:14px;padding:40px 0;text-align:center}
     <div>
       <h1>Un petit garçon arrive au printemps</h1>
       <p>Charles et Salomé attendent leur petit bébé pour début avril 2027. Si vous souhaitez nous gâter, voici ce qui nous ferait plaisir.</p>
-      <span class="when"><b id="days">…</b> <span>jours avant le grand jour</span></span>
+      <div class="row"><span class="when"><b id="days">…</b> <span>jours avant le grand jour</span></span>
+      <a class="btn" href="#jeu" id="toGame">Donner des biberons</a></div>
     </div>
     <svg viewBox="0 0 400 380" role="img" aria-label="Mobile de bébé avec une lune, des étoiles et un nuage">
       <g class="sway">
@@ -136,6 +154,31 @@ footer{color:var(--soft);font-size:14px;padding:40px 0;text-align:center}
         <p>Choisissez un ou plusieurs cadeaux, ou participez au montant de votre choix. Le paiement se fait ensuite par Wero ou virement, sans aucun frais.</p>
       </div>
       <div class="grid" id="grid"><p class="note">Chargement de la liste…</p></div>
+    </div>
+    <div class="game-band" id="jeu-zone">
+      <div class="wrap game">
+        <div class="game-side">
+          <h2>Aide Salomé et Charles à envoyer des biberons à leur bébé</h2>
+          <p>40 secondes. Déplacez les parents et lancez un biberon d'un clic ou d'un appui. Le berceau bouge, et les nuages et les cigognes arrêtent les biberons.</p>
+          <p class="note">Ordinateur : flèches ← → et barre d'espace.</p>
+          <h3>Classement</h3>
+          <ol class="board" id="board"><li class="note">Pas encore de score.</li></ol>
+        </div>
+        <div class="stage">
+          <canvas id="cv" width="400" height="560" aria-label="Jeu des biberons"></canvas>
+          <div class="hud"><span>Biberons reçus : <b id="hits">0</b></span><span><b id="time">40</b> s</span></div>
+          <div class="overlay" id="ov">
+            <div id="ov-start"><p class="big">Prêts ?</p><button class="btn" id="play">Jouer</button></div>
+            <div id="ov-end" hidden>
+              <p class="big"><b id="final">0</b> biberons reçus</p>
+              <label for="pname">Votre nom pour le classement</label>
+              <div class="row nowrap"><input id="pname" maxlength="30"><button class="btn" id="psave">Enregistrer</button></div>
+              <p class="err" id="perr"></p>
+              <button class="linkbtn" id="again">Rejouer</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="cart" id="cart" hidden>
       <div class="wrap">
@@ -174,7 +217,6 @@ footer{color:var(--soft);font-size:14px;padding:40px 0;text-align:center}
     <div class="wrap thanks">
       <h2>Merci <span id="tName"></span> !</h2>
       <p id="tText">Votre cadeau est bien noté. Nous avons hâte de vous présenter notre fils.</p>
-      <p class="note">Si nous ne voyons pas le paiement arriver, nous reviendrons vers vous.</p>
       <a class="btn ghost" href="#liste">Revenir à la liste</a>
     </div>
   </section>
@@ -206,29 +248,27 @@ function card(it) {
   let action;
   if (full) action = `<span class="tag">Déjà offert, merci !</span>`;
   else if (it.partial) action = inCart
-    ? `<div class="row"><button class="btn on" data-rm="${it.id}">${euros(inCart)} ajoutés · retirer</button></div>`
-    : `<div class="row"><div class="amount"><input inputmode="decimal" id="amt-${it.id}" value="${Math.min(50, rest / 100)}" aria-label="Montant de ma participation"><span>€</span></div><button class="btn" data-part="${it.id}">Participer</button></div>
-       <button class="btn ghost" data-all="${it.id}">Offrir le reste (${euros(rest)})</button>`;
+    ? `<button class="btn on" data-rm="${it.id}">${euros(inCart)} ajoutés · retirer</button>`
+    : `<div class="row nowrap"><div class="amount"><input inputmode="decimal" id="amt-${it.id}" value="${Math.min(50, rest / 100)}" aria-label="Montant de ma participation"><span>€</span></div><button class="btn" data-part="${it.id}">Participer</button></div>
+       <button class="linkbtn" data-all="${it.id}">ou offrir le reste (${euros(rest)})</button>`;
   else action = inCart
     ? `<button class="btn on" data-rm="${it.id}">Ajouté · retirer</button>`
     : `<button class="btn" data-all="${it.id}">Je l'offre</button>`;
-  const link = window.safeUrl(it.url) ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" class="note">Voir le produit</a>` : "";
+  const link = window.safeUrl(it.url) ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">Voir</a>` : "";
   return `<article class="item ${full ? "done" : ""}">
     <div class="ph">${img}</div>
     <div class="body">
-      ${it.brand ? `<span class="brand">${esc(it.brand)}</span>` : ""}
+      <div class="meta"><span class="brand">${esc(it.brand || "")}</span>${link}</div>
       <h3>${esc(it.title)}</h3>
-      ${it.description ? `<p class="desc">${esc(it.description)}</p>` : ""}
-      ${link}
-      <div class="price">${euros(it.price_cents)}</div>
-      ${it.partial && !full ? `<div class="bar"><i style="width:${pct}%"></i></div><span class="prog">${euros(it.funded_cents)} déjà offerts, il reste ${euros(rest)}</span>` : ""}
+      <div class="pricerow"><span class="price">${euros(it.price_cents)}</span>${it.partial && !full ? `<span class="prog">reste ${euros(rest)}</span>` : ""}</div>
+      ${it.partial && !full ? `<div class="bar" title="${euros(it.funded_cents)} déjà offerts"><i style="width:${pct}%"></i></div>` : ""}
       ${action}
     </div></article>`;
 }
 
 function freeCard() {
   const v = cart.free;
-  return `<div class="free"><div><h3>Participation libre</h3><p>Pour une cagnotte qui nous aidera à équiper la maison, ou simplement pour faire plaisir.</p></div>
+  return `<div class="free"><div><h3>Participation libre</h3><p>Le plus simple : choisissez un montant, sans sélectionner d'article. Il nous aidera à équiper la maison.</p></div>
     ${v ? `<div class="row"><button class="btn on" data-rm="free">${euros(v)} ajoutés · retirer</button></div>`
         : `<div class="row"><div class="amount"><input inputmode="decimal" id="amt-free" placeholder="Montant" aria-label="Montant de la participation libre"><span>€</span></div><button class="btn" data-free>Ajouter</button></div>`}</div>`;
 }
@@ -237,7 +277,7 @@ function render() {
   // retire du panier ce qui n'existe plus ou est déjà offert
   for (const k in cart) if (k !== "free") { const it = items.find((i) => i.id === k); if (!it || left(it) === 0) delete cart[k]; else if (cart[k] > left(it)) cart[k] = left(it); }
   save();
-  $("grid").innerHTML = items.length ? items.map(card).join("") + freeCard() : freeCard();
+  $("grid").innerHTML = freeCard() + items.map(card).join("");
   const n = Object.keys(cart).length, tot = Object.values(cart).reduce((a, b) => a + b, 0);
   $("cart").hidden = !n;
   $("cartCount").textContent = n + (n > 1 ? " cadeaux" : " cadeau");
@@ -286,7 +326,8 @@ function renderCoords() {
   box.hidden = false;
   const amt = (total() / 100).toFixed(2).replace(".", ",");
   if (method() === "wero") {
-    box.innerHTML = `<div class="coord"><dl class="kv">${line("Numéro Wero", pay.wero_phone || "Non renseigné")}${pay.wero_name ? line("Au nom de", pay.wero_name, false) : ""}${line("Montant", amt + " €")}${line("Message", reference())}</dl>
+    const qr = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(pay.wero_qr || "") ? `<div class="qr"><img src="${pay.wero_qr}" alt="QR code Wero"><p class="note">Sur ordinateur : scannez ce code depuis l'app de votre banque, rubrique Wero.</p></div>` : "";
+    box.innerHTML = `<div class="coord">${qr}<dl class="kv">${line("Numéro Wero", pay.wero_phone || "Non renseigné")}${pay.wero_name ? line("Au nom de", pay.wero_name, false) : ""}${line("Montant", amt + " €")}${line("Message", reference())}</dl>
       <ol class="steps"><li>Ouvrez l'application de votre banque, rubrique Wero.</li><li>Envoyez ${euros(total())} au numéro ci-dessus.</li><li>Revenez ici et confirmez.</li></ol></div>`;
   } else {
     box.innerHTML = `<div class="coord"><dl class="kv">${line("Titulaire", pay.holder || "", false)}${line("IBAN", pay.iban || "Non renseigné")}${pay.bic ? line("BIC", pay.bic) : ""}${line("Montant", amt + " €")}${line("Motif", reference())}</dl>
@@ -328,6 +369,174 @@ $("confirm").addEventListener("click", async () => {
   } finally { btn.disabled = false; }
 });
 
+// ---------- Jeu des biberons ----------
+const cv = $("cv"), cx = cv.getContext("2d"), W = 400, H = 560;
+let G = null, raf = 0;
+function fitCanvas() { const d = Math.min(2, window.devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+fitCanvas();
+function newGame() {
+  return { t: 40, last: 0, hits: 0, px: W / 2, cool: 0, keys: {}, bottles: [], fx: [],
+    crib: { x: W / 2, v: 70, y: 118 },
+    clouds: [0, 1, 2].map((i) => ({ x: Math.random() * W, y: 200 + i * 70, w: 70 + Math.random() * 40, v: (i % 2 ? -1 : 1) * (30 + Math.random() * 30) })),
+    birds: [], nextBird: 4 };
+}
+function throwBottle() { if (!G || G.t <= 0 || G.cool > 0) return; G.bottles.push({ x: G.px, y: H - 150 }); G.cool = 0.32; }
+function step(dt) {
+  const g = G, el = 40 - g.t;
+  g.t = Math.max(0, g.t - dt); g.cool = Math.max(0, g.cool - dt);
+  if (g.keys.ArrowLeft) g.px -= 260 * dt; if (g.keys.ArrowRight) g.px += 260 * dt;
+  g.px = Math.max(40, Math.min(W - 40, g.px));
+  // berceau : de plus en plus rapide, change de sens au hasard
+  const c = g.crib, sp = 70 + el * 4.5;
+  c.v = Math.sign(c.v || 1) * sp;
+  if (Math.random() < dt * (0.4 + el / 40)) c.v = -c.v;
+  c.x += c.v * dt; if (c.x < 50 || c.x > W - 50) { c.x = Math.max(50, Math.min(W - 50, c.x)); c.v = -c.v; }
+  for (const k of g.clouds) { k.x += k.v * dt * (1 + el / 50); if (k.x < -k.w) k.x = W + k.w; if (k.x > W + k.w) k.x = -k.w; }
+  g.nextBird -= dt;
+  if (g.nextBird <= 0) { const left = Math.random() < .5; g.birds.push({ x: left ? -30 : W + 30, y: 150 + Math.random() * 230, v: (left ? 1 : -1) * (110 + el * 3) }); g.nextBird = Math.max(1.1, 3.5 - el / 15) * (0.6 + Math.random() * 0.8); }
+  g.birds = g.birds.filter((b) => (b.x += b.v * dt) > -40 && b.x < W + 40);
+  for (const b of g.bottles) {
+    b.y -= 430 * dt;
+    if (b.dead) continue;
+    if (g.clouds.some((k) => Math.abs(b.x - k.x) < k.w / 2 && Math.abs(b.y - k.y) < 16) || g.birds.some((d) => Math.abs(b.x - d.x) < 22 && Math.abs(b.y - d.y) < 14)) { b.dead = 1; g.fx.push({ x: b.x, y: b.y, t: .4, txt: "oups" }); continue; }
+    if (b.y < c.y + 22 && b.y > c.y - 10 && Math.abs(b.x - c.x) < 30) { b.dead = 2; g.hits++; $("hits").textContent = g.hits; g.fx.push({ x: c.x, y: c.y - 30, t: .8, txt: "+1" }); g.joy = 0.7; }
+  }
+  g.bottles = g.bottles.filter((b) => !b.dead && b.y > -30);
+  g.fx = g.fx.filter((f) => (f.t -= dt) > 0); g.joy = Math.max(0, (g.joy || 0) - dt);
+  $("time").textContent = Math.ceil(g.t);
+}
+const T = () => performance.now() / 1000;
+function circle(x, y, r, col) { cx.fillStyle = col; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); }
+function smile(x, y, r, w = 2) { cx.strokeStyle = "#5a3a2a"; cx.lineWidth = w; cx.lineCap = "round"; cx.beginPath(); cx.arc(x, y, r, 0.25, Math.PI - 0.25); cx.stroke(); }
+function happyEyes(x, y, gap) { cx.strokeStyle = "#3b2a20"; cx.lineWidth = 2.2; cx.lineCap = "round"; for (const d of [-gap, gap]) { cx.beginPath(); cx.arc(x + d, y + 1.5, 3, Math.PI + 0.3, -0.3); cx.stroke(); } }
+// Parent façon chibi : grosse tête, joues roses, bras levés au lancer
+function drawPerson(x, y, hair, shirt, girl, label, lift) {
+  const arm = lift ? -26 : 4;
+  cx.strokeStyle = "#f2c9a5"; cx.lineWidth = 7; cx.lineCap = "round";
+  cx.beginPath(); cx.moveTo(x - 14, y + 14); cx.lineTo(x - 22, y + 14 + arm); cx.moveTo(x + 14, y + 14); cx.lineTo(x + 22, y + 14 + arm); cx.stroke();
+  cx.fillStyle = shirt; cx.beginPath();
+  if (girl) { cx.moveTo(x - 13, y + 4); cx.lineTo(x + 13, y + 4); cx.lineTo(x + 20, y + 42); cx.lineTo(x - 20, y + 42); }
+  else cx.roundRect(x - 15, y + 4, 30, 38, 10);
+  cx.fill();
+  cx.fillStyle = "#3b2a20"; cx.fillRect(x - 10, y + 42, 7, 10); cx.fillRect(x + 3, y + 42, 7, 10);
+  if (girl) { cx.fillStyle = hair; cx.beginPath(); cx.ellipse(x, y - 20, 23, 21, 0, 0, 7); cx.roundRect(x - 25, y - 22, 9, 34, 5); cx.roundRect(x + 16, y - 22, 9, 34, 5); cx.fill(); }
+  circle(x, y - 16, 20, "#f6d2b3");
+  cx.fillStyle = hair; cx.beginPath(); cx.ellipse(x, y - 30, 20, 10, 0, Math.PI, 0); cx.fill();
+  if (!girl) { cx.beginPath(); cx.ellipse(x + 6, y - 32, 12, 6, -0.4, 0, 7); cx.fill(); }
+  else { cx.beginPath(); cx.ellipse(x - 8, y - 31, 13, 7, 0.4, 0, 7); cx.fill(); circle(x + 14, y - 34, 4, "#ff7a45"); }
+  happyEyes(x, y - 17, 7); smile(x, y - 11, 4);
+  cx.globalAlpha = .5; circle(x - 12, y - 9, 4, "#ff8a8a"); circle(x + 12, y - 9, 4, "#ff8a8a"); cx.globalAlpha = 1;
+  cx.fillStyle = "#12324a"; cx.font = "800 12px Nunito Sans, sans-serif"; cx.textAlign = "center"; cx.fillText(label, x, y + 66);
+}
+function drawBottle(x, y, r = 0) {
+  cx.save(); cx.translate(x, y); cx.rotate(r);
+  cx.fillStyle = "#ffb08a"; cx.beginPath(); cx.ellipse(0, -15, 4, 6, 0, 0, 7); cx.fill();
+  cx.fillStyle = "#7fb8e0"; cx.fillRect(-7, -11, 14, 4);
+  cx.fillStyle = "#ffffff"; cx.beginPath(); cx.roundRect(-8, -7, 16, 24, 6); cx.fill();
+  cx.fillStyle = "#fff3d6"; cx.beginPath(); cx.roundRect(-6, 3, 12, 12, 4); cx.fill();
+  cx.fillStyle = "#ff8a8a"; cx.beginPath(); cx.moveTo(0, 2); cx.bezierCurveTo(-5, -3, -5, -6, 0, -3); cx.bezierCurveTo(5, -6, 5, -3, 0, 2); cx.fill();
+  cx.restore();
+}
+function heart(x, y, k, col) { cx.fillStyle = col; cx.beginPath(); cx.moveTo(x, y + 4 * k); cx.bezierCurveTo(x - 8 * k, y - 2 * k, x - 4 * k, y - 8 * k, x, y - 4 * k); cx.bezierCurveTo(x + 4 * k, y - 8 * k, x + 8 * k, y - 2 * k, x, y + 4 * k); cx.fill(); }
+function cloud(k) {
+  cx.fillStyle = "#ffffff"; cx.beginPath(); cx.ellipse(k.x, k.y, k.w / 2, 16, 0, 0, 7); cx.ellipse(k.x - k.w / 5, k.y - 10, k.w / 4, 14, 0, 0, 7); cx.ellipse(k.x + k.w / 6, k.y - 12, k.w / 5, 13, 0, 0, 7); cx.fill();
+  cx.strokeStyle = "#9bb7cc"; cx.lineWidth = 1.6; cx.lineCap = "round";
+  for (const d of [-7, 7]) { cx.beginPath(); cx.arc(k.x + d, k.y - 2, 2.5, Math.PI + .3, -.3); cx.stroke(); }
+  cx.globalAlpha = .5; circle(k.x - 13, k.y + 3, 3, "#ffb3b3"); circle(k.x + 13, k.y + 3, 3, "#ffb3b3"); cx.globalAlpha = 1;
+}
+function stork(d) {
+  const dir = Math.sign(d.v), f = Math.sin(T() * 12) * 8;
+  cx.save(); cx.translate(d.x, d.y); cx.scale(dir, 1);
+  cx.fillStyle = "#ffffff"; cx.beginPath(); cx.ellipse(0, 0, 18, 9, 0, 0, 7); cx.fill();
+  cx.fillStyle = "#e8eef3"; cx.beginPath(); cx.moveTo(-6, -2); cx.lineTo(4, -16 - f); cx.lineTo(10, -2); cx.fill();
+  cx.fillStyle = "#1d2b36"; cx.beginPath(); cx.moveTo(-18, -2); cx.lineTo(-26, 0); cx.lineTo(-18, 3); cx.fill();
+  circle(18, -6, 7, "#ffffff"); circle(20, -8, 1.5, "#1d2b36");
+  cx.fillStyle = "#ff7a45"; cx.beginPath(); cx.moveTo(24, -7); cx.lineTo(36, -4); cx.lineTo(24, -3); cx.fill();
+  cx.strokeStyle = "#ff7a45"; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(-10, 6); cx.lineTo(-20, 12); cx.stroke();
+  cx.restore();
+}
+function draw() {
+  const g = G || newGame(), t = T();
+  const sky = cx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#a9d3f0"); sky.addColorStop(1, "#eaf5fc");
+  cx.fillStyle = sky; cx.fillRect(0, 0, W, H);
+  cx.globalAlpha = .6; for (const [x, y] of [[30, 40], [370, 60], [60, 150], [340, 180], [200, 30]]) circle(x, y + Math.sin(t * 2 + x) * 2, 2.2, "#fff"); cx.globalAlpha = 1;
+  // berceau suspendu à un ballon
+  const c = g.crib, sw = Math.sin(t * 3) * 0.06, joy = g.joy > 0;
+  cx.save(); cx.translate(c.x, c.y); cx.rotate(sw);
+  cx.strokeStyle = "#7d93a6"; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(-30, 4); cx.lineTo(0, -44); cx.lineTo(30, 4); cx.stroke();
+  circle(0, -58, 16, "#ffb08a"); cx.globalAlpha = .4; circle(-5, -63, 5, "#fff"); cx.globalAlpha = 1;
+  circle(0, -6, 15, "#f6d2b3");
+  cx.fillStyle = "#7a5236"; cx.beginPath(); cx.arc(2, -20, 4, Math.PI, 0); cx.fill();
+  if (joy) { happyEyes(0, -8, 6); smile(0, -3, 5, 2.4); } else { circle(-6, -8, 2, "#3b2a20"); circle(6, -8, 2, "#3b2a20"); cx.strokeStyle = "#5a3a2a"; cx.lineWidth = 2; cx.beginPath(); cx.arc(0, -1, 2.5, 0, 7); cx.stroke(); }
+  cx.globalAlpha = .55; circle(-10, -2, 3.5, "#ff8a8a"); circle(10, -2, 3.5, "#ff8a8a"); cx.globalAlpha = 1;
+  cx.fillStyle = "#7fb8e0"; cx.beginPath(); cx.moveTo(-36, 2); cx.quadraticCurveTo(0, 46, 36, 2); cx.closePath(); cx.fill();
+  cx.strokeStyle = "#ffffff"; cx.lineWidth = 2; for (const d of [-18, 0, 18]) { cx.beginPath(); cx.moveTo(d, 4); cx.lineTo(d * .8, 22); cx.stroke(); }
+  cx.restore();
+  cx.fillStyle = "#12324a"; cx.font = "800 12px Nunito Sans, sans-serif"; cx.textAlign = "center"; cx.fillText("Bébé", c.x, c.y + 40);
+  for (const k of g.clouds) cloud(k);
+  for (const d of g.birds) stork(d);
+  for (const b of g.bottles) drawBottle(b.x, b.y, Math.sin(b.y / 20) * .2);
+  // sol fleuri + parents
+  cx.fillStyle = "#9fd39a"; cx.beginPath(); cx.ellipse(W / 2, H + 10, W * .8, 52, 0, 0, 7); cx.fill();
+  for (let i = 0; i < 9; i++) { const x = 20 + i * 45, y = H - 18 - (i % 3) * 6; circle(x, y, 4, i % 2 ? "#fff" : "#ffd36e"); circle(x, y, 1.6, "#ff7a45"); }
+  const lift = g.cool > 0.15;
+  drawPerson(g.px - 26, H - 112, "#3b2a20", "#3f7aa6", false, "Charles", lift);
+  drawPerson(g.px + 26, H - 108, "#8a5a33", "#ff7a45", true, "Salomé", lift);
+  if (!lift) drawBottle(g.px, H - 150);
+  for (const f of g.fx) {
+    cx.globalAlpha = Math.min(1, f.t * 2);
+    if (f.txt === "+1") { const up = (0.8 - f.t) * 50; heart(f.x - 14, f.y - up, 1.6, "#ff6f8a"); heart(f.x + 14, f.y - up - 8, 1.2, "#ff9db0"); cx.fillStyle = "#ff7a45"; cx.font = "800 20px Nunito Sans, sans-serif"; cx.fillText("+1", f.x, f.y - up - 14); }
+    else { cx.fillStyle = "#5d7a90"; cx.font = "800 14px Nunito Sans, sans-serif"; cx.fillText("oups", f.x, f.y); }
+    cx.globalAlpha = 1;
+  }
+}
+function loop(ts) {
+  const dt = Math.min(0.05, (ts - (G.last || ts)) / 1000); G.last = ts;
+  step(dt); draw();
+  if (G.t > 0) raf = requestAnimationFrame(loop); else endGame();
+}
+function startGame() {
+  cancelAnimationFrame(raf); G = newGame(); $("hits").textContent = "0"; $("time").textContent = "40";
+  $("ov").hidden = true; raf = requestAnimationFrame(loop);
+}
+function endGame() {
+  $("final").textContent = G.hits; $("ov").hidden = false; $("ov-start").hidden = true; $("ov-end").hidden = false; $("perr").textContent = "";
+  $("psave").disabled = false; $("psave").textContent = "Enregistrer";
+  try { $("pname").value = $("pname").value || localStorage.getItem("ln_player") || $("name").value || ""; } catch {}
+}
+function toX(e) { const r = cv.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * W; }
+cv.addEventListener("pointerdown", (e) => { if (!G || G.t <= 0) return; e.preventDefault(); G.px = toX(e); throwBottle(); });
+cv.addEventListener("pointermove", (e) => { if (G && G.t > 0 && (e.pointerType === "mouse" || e.buttons)) G.px = toX(e); });
+addEventListener("keydown", (e) => {
+  if (!G || G.t <= 0 || /INPUT|TEXTAREA/.test(document.activeElement?.tagName || "")) return;
+  if (e.key === " ") { e.preventDefault(); throwBottle(); }
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); G.keys[e.key] = true; }
+});
+addEventListener("keyup", (e) => { if (G) G.keys[e.key] = false; });
+$("play").addEventListener("click", startGame);
+$("toGame").addEventListener("click", (e) => {
+  e.preventDefault();
+  if (!items) { $("gcode").focus(); $("gerr").textContent = "Entrez d'abord le code du faire-part pour jouer."; return; }
+  if (location.hash === "#paiement" || location.hash === "#merci") location.hash = "#liste";
+  setTimeout(() => document.querySelector(".stage").scrollIntoView({ block: "center",  behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), 30);
+});
+$("again").addEventListener("click", startGame);
+function renderBoard(list) {
+  if (!Array.isArray(list)) return;
+  $("board").innerHTML = list.length ? list.map((r) => `<li>${esc(r.name)} <b>${Number(r.score) | 0}</b></li>`).join("") : `<li class="note">Pas encore de score.</li>`;
+}
+$("psave").addEventListener("click", async () => {
+  const n = $("pname").value.trim(); if (!n) return $("pname").focus();
+  $("psave").disabled = true;
+  try {
+    const r = await api("submit_score", { p_code: code, p_name: n, p_score: G.hits });
+    if (r.error) throw 0;
+    try { localStorage.setItem("ln_player", n); } catch {}
+    renderBoard(r); $("psave").textContent = "Enregistré"; 
+  } catch { $("perr").textContent = "Enregistrement impossible, réessayez."; $("psave").disabled = false; }
+});
+(function idle() { if ((!G || G.t <= 0) && !$("v-list").hidden) draw(); requestAnimationFrame(idle); })();
+
 // ---------- Navigation ----------
 function route() {
   const h = location.hash.slice(1);
@@ -343,6 +552,7 @@ async function loadItems(c = code) {
   if (r && r.error) return false;
   code = c; try { localStorage.setItem("ln_code", c); } catch {}
   items = r; render(); route();
+  api("top_scores", { p_code: c }).then(renderBoard).catch(() => {});
   return true;
 }
 async function enter() {
