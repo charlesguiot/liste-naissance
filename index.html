@@ -378,7 +378,7 @@ $("confirm").addEventListener("click", async () => {
 
 // ---------- Jeu des biberons ----------
 const cv = $("cv"), cx = cv.getContext("2d"), W = 400, H = 560;
-let G = null, raf = 0;
+let G = null, raf = 0, PREVIEW = null;
 function fitCanvas() { const d = Math.min(2, window.devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
 fitCanvas();
 function newGame() {
@@ -463,7 +463,7 @@ function stork(d) {
   cx.restore();
 }
 function draw() {
-  const g = G || newGame(), t = T();
+  const g = G || (PREVIEW ||= newGame()), t = T();
   const sky = cx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#a9d3f0"); sky.addColorStop(1, "#eaf5fc");
   cx.fillStyle = sky; cx.fillRect(0, 0, W, H);
   cx.globalAlpha = .6; for (const [x, y] of [[30, 40], [370, 60], [60, 150], [340, 180], [200, 30]]) circle(x, y + Math.sin(t * 2 + x) * 2, 2.2, "#fff"); cx.globalAlpha = 1;
