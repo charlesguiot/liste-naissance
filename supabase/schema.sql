@@ -356,7 +356,7 @@ create or replace function public.top_scores(p_code text)
 returns json language plpgsql security definer set search_path = public, extensions as $$
 begin
   if not _check_guest(p_code) then return json_build_object('error', 'code_invalide'); end if;
-  return coalesce((select json_agg(x) from (select name, score from scores order by score desc, created_at asc limit 10) x), '[]'::json);
+  return coalesce((select json_agg(x) from (select name, score from scores order by score desc, created_at asc limit 15) x), '[]'::json);
 end $$;
 
 create or replace function public.admin_delete_score(p_pw text, p_name text)
